@@ -25,8 +25,9 @@ export function Projects() {
               Live client websites
             </h2>
             <p className="mt-3 max-w-2xl text-base text-muted">
-              Production e-commerce, travel, and tourism sites — click any card
-              to visit the live website.
+              Client e-commerce, travel, and tourism sites built as part of my
+              work at Innenta Solutions — with my specific role noted on each
+              card.
             </p>
           </div>
           <span className="shrink-0 font-mono text-xs text-muted">

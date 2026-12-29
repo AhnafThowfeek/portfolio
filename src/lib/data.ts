@@ -16,7 +16,9 @@ export type Project = {
   url: string;
   domain: string;
   category: "Live Client Work" | "Personal & Academic";
-  featured?: boolean;
+  role?: string;
+  showcaseCategory?: string;
+  showcaseTitle?: string;
   image?: ProjectImage;
   secondaryImage?: ProjectImage & { label: string };
   primaryImageLabel?: string;
@@ -41,14 +43,16 @@ export const liveProjects: Project[] = [
     slug: "buyora-lk",
     name: "Buyora.lk",
     year: "2026",
-    tagline: "E-commerce · multilingual storefront & admin",
+    tagline: "E-commerce · storefront & admin",
+    role: "Backend & team contribution · Innenta Solutions",
+    showcaseCategory: "E-Commerce",
+    showcaseTitle: "Storefront & Admin System",
     description:
       "Multilingual storefront (English, Sinhala, Tamil) with typo-tolerant search, OAuth, receipt uploads, WhatsApp confirmations, role-based admin dashboard, multilingual SEO, and Hostinger deploy.",
     tags: ["Next.js", "TypeScript", "MySQL", "Drizzle ORM", "Tailwind CSS"],
     url: "https://www.buyora.lk",
     domain: "www.buyora.lk",
     category: "Live Client Work",
-    featured: true,
     primaryImageLabel: "Storefront",
     image: {
       src: "/projects/buyora-home.png",
@@ -71,6 +75,9 @@ export const liveProjects: Project[] = [
     name: "Ramayana Heritage",
     year: "2026",
     tagline: "Travel · heritage trail",
+    role: "Backend & team contribution · Innenta Solutions",
+    showcaseCategory: "Heritage Travel",
+    showcaseTitle: "Ramayana Trail Website",
     description:
       "Responsive tour pages for Sri Lanka's Ramayana Trail with destination navigation and on-page SEO.",
     tags: ["Next.js", "React.js", "SEO"],
@@ -78,11 +85,11 @@ export const liveProjects: Project[] = [
     domain: "ramayanaheritage.com",
     category: "Live Client Work",
     image: {
-      src: "/projects/web-post-1.jpg",
-      alt: "Jay Ramayana Heritage Lanka website preview on laptop",
-      width: 819,
-      height: 1024,
-      objectPosition: "50% 82%",
+      src: "/projects/ramayana-home.png",
+      alt: "Jay Ramayana Heritage Lanka homepage",
+      width: 1280,
+      height: 800,
+      objectPosition: "50% 0%",
     },
   },
   {
@@ -90,6 +97,9 @@ export const liveProjects: Project[] = [
     name: "The MiniMall",
     year: "2026",
     tagline: "E-commerce · multi-category retail",
+    role: "Full-stack developer · Innenta Solutions",
+    showcaseCategory: "E-Commerce",
+    showcaseTitle: "Multi-Category Store",
     description:
       "A multi-category online store with mobile-friendly product listings, shopping cart, and checkout, with navigation and page speed optimized for mobile shoppers.",
     tags: ["WordPress", "WooCommerce", "PHP"],
@@ -97,11 +107,11 @@ export const liveProjects: Project[] = [
     domain: "theminimall.lk",
     category: "Live Client Work",
     image: {
-      src: "/projects/web-post-2.jpg",
-      alt: "The MiniMall e-commerce website preview on laptop",
-      width: 819,
-      height: 1024,
-      objectPosition: "50% 76%",
+      src: "/projects/minimall-home.png",
+      alt: "The MiniMall online store preview",
+      width: 620,
+      height: 400,
+      objectPosition: "50% 50%",
     },
   },
   {
@@ -109,6 +119,9 @@ export const liveProjects: Project[] = [
     name: "Dynamic Ace Lanka",
     year: "2025",
     tagline: "E-commerce · wellness retail",
+    role: "Backend & team contribution · Innenta Solutions",
+    showcaseCategory: "Health & Wellness",
+    showcaseTitle: "Wellness E-Commerce",
     description:
       "Customized WordPress and WooCommerce themes and plugins for a wellness retailer, implementing the product catalog, cart, checkout, and order management workflows.",
     tags: ["WooCommerce", "PHP", "MySQL"],
@@ -116,11 +129,11 @@ export const liveProjects: Project[] = [
     domain: "dynamicacelanka.com",
     category: "Live Client Work",
     image: {
-      src: "/projects/web-post-5.jpg",
-      alt: "Dynamic Ace Lanka wellness e-commerce website preview on laptop",
-      width: 920,
-      height: 1024,
-      objectPosition: "50% 76%",
+      src: "/projects/dynamic-ace-home.png",
+      alt: "Dynamic Ace Lanka wellness store homepage",
+      width: 1280,
+      height: 800,
+      objectPosition: "50% 0%",
     },
   },
   {
@@ -128,6 +141,9 @@ export const liveProjects: Project[] = [
     name: "Nilaveli Islands",
     year: "2026",
     tagline: "Tourism · destination showcase",
+    role: "Full-stack developer · Innenta Solutions",
+    showcaseCategory: "Tourism & Travel",
+    showcaseTitle: "Destination & Booking Site",
     description:
       "Destination guides, responsive accommodation pages, and visitor inquiry forms built with WordPress and SEO best practices.",
     tags: ["WordPress", "SEO"],
@@ -135,11 +151,11 @@ export const liveProjects: Project[] = [
     domain: "nilaveliislands.com",
     category: "Live Client Work",
     image: {
-      src: "/projects/web-post-6.jpg",
-      alt: "Nilaveli Islands tourism website preview on laptop",
-      width: 819,
-      height: 1024,
-      objectPosition: "50% 74%",
+      src: "/projects/nilaveli-home.png",
+      alt: "Nilaveli Islands tourism website preview",
+      width: 615,
+      height: 415,
+      objectPosition: "50% 50%",
     },
   },
 ];

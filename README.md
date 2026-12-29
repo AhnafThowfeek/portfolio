@@ -26,12 +26,12 @@ Open http://localhost:3000
 
 - Portrait photo: `public/images/profile.png`
 - Downloadable CV: `public/Ahnaf_Thowfeek_CV.pdf`
-- Project screenshots (stored locally, not hotlinked): `public/projects/`
+- Project screenshots (stored locally, no agency contact posters): `public/projects/`
   - `buyora-home.png` & `buyora-admin.png` (Buyora.lk Storefront / Admin toggle)
-  - `web-post-1.jpg` (Jay Ramayana Heritage Lanka)
-  - `web-post-2.jpg` (The MiniMall)
-  - `web-post-5.jpg` (Dynamic Ace Lanka)
-  - `web-post-6.jpg` (Nilaveli Islands)
+  - `ramayana-home.png` (Jay Ramayana Heritage Lanka)
+  - `minimall-home.png` (The MiniMall)
+  - `dynamic-ace-home.png` (Dynamic Ace Lanka)
+  - `nilaveli-home.png` (Nilaveli Islands)
 - Projects without screenshots use custom SVG/CSS placeholders.
 
 ## Editing content
