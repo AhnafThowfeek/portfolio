@@ -1,76 +1,146 @@
+export type ProjectImage = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  objectPosition?: string;
+};
+
 export type Project = {
   slug: string;
   name: string;
+  year: string;
   tagline: string;
   description: string;
   tags: string[];
-  url?: string;
-  domain?: string;
-  category: "Live Client Work" | "Personal Project";
-  accent: string; // tailwind-safe hex used for the browser-mockup thumbnail
-  metric?: string;
+  url: string;
+  domain: string;
+  category: "Live Client Work" | "Personal & Academic";
+  featured?: boolean;
+  image?: ProjectImage;
+  secondaryImage?: ProjectImage & { label: string };
+  primaryImageLabel?: string;
+  placeholderKind?: "movie" | "event" | "employee";
+};
+
+export type AutomationProject = {
+  slug: string;
+  name: string;
+  year: string;
+  status: "In progress";
+  tagline: string;
+  problem: string;
+  workflow: string[];
+  tools: string[];
+  note: string;
+  flowSteps: string[];
 };
 
 export const liveProjects: Project[] = [
   {
-    slug: "ramayana-heritage",
-    name: "Ramayana Heritage",
-    tagline: "Travel · heritage trail",
+    slug: "buyora-lk",
+    name: "Buyora.lk",
+    year: "2026",
+    tagline: "E-commerce · multilingual storefront & admin",
     description:
-      "A heritage-trail travel site built with Next.js, tracing the Ramayana trail across Sri Lanka, combining storytelling pages with practical tour information.",
-    tags: ["Next.js", "React", "Travel", "Content Design"],
-    url: "https://www.ramayanaheritage.com/",
-    domain: "ramayanaheritage.com",
+      "A storefront in English, Sinhala, and Tamil with typo-tolerant search, product variants, real-time stock checks, and automatic checkout discounts. Includes Google and Facebook OAuth, private bank-transfer receipt uploads, WhatsApp order confirmations, order tracking, a role-based admin dashboard (products, receipt verification, sales analytics, audit logs), multilingual SEO (structured data, sitemap, hreflang), and automated Hostinger deployment via GitHub.",
+    tags: ["Next.js", "TypeScript", "MySQL", "Drizzle ORM", "Tailwind CSS"],
+    url: "https://www.buyora.lk",
+    domain: "www.buyora.lk",
     category: "Live Client Work",
-    accent: "#C9762B",
+    featured: true,
+    primaryImageLabel: "Storefront",
+    image: {
+      src: "/projects/buyora-home.png",
+      alt: "Buyora.lk multilingual e-commerce storefront homepage",
+      width: 1024,
+      height: 640,
+      objectPosition: "50% 0%",
+    },
+    secondaryImage: {
+      label: "Admin",
+      src: "/projects/buyora-admin.png",
+      alt: "Buyora.lk role-based admin dashboard overview",
+      width: 1600,
+      height: 732,
+      objectPosition: "50% 0%",
+    },
   },
   {
-    slug: "dynamic-ace-lanka",
-    name: "Dynamic Ace Lanka",
-    tagline: "E-commerce · wellness supplements",
+    slug: "ramayana-heritage",
+    name: "Ramayana Heritage",
+    year: "2026",
+    tagline: "Travel · heritage trail",
     description:
-      "A WordPress-driven storefront for a natural wellness brand shipping worldwide — product catalog, cart, and booking flows built and maintained end to end.",
-    tags: ["WordPress", "WooCommerce", "PHP", "MySQL", "UI/UX"],
-    url: "https://dynamicacelanka.com/",
-    domain: "dynamicacelanka.com",
+      "Responsive tour pages for Sri Lanka's Ramayana Trail with destination navigation and on-page SEO.",
+    tags: ["Next.js", "React.js", "SEO"],
+    url: "https://ramayanaheritage.com",
+    domain: "ramayanaheritage.com",
     category: "Live Client Work",
-    accent: "#3FA796",
+    image: {
+      src: "/projects/web-post-1.jpg",
+      alt: "Jay Ramayana Heritage Lanka website preview on laptop",
+      width: 819,
+      height: 1024,
+      objectPosition: "50% 82%",
+    },
   },
   {
     slug: "the-minimall",
     name: "The MiniMall",
+    year: "2026",
     tagline: "E-commerce · multi-category retail",
     description:
-      "A multi-category online shop built for everyday retail — product browsing, cart, and checkout designed for speed on mobile connections.",
-    tags: ["WordPress", "E-commerce", "Responsive UI"],
+      "A multi-category online store with mobile-friendly product listings, shopping cart, and checkout, with navigation and page speed optimized for mobile shoppers.",
+    tags: ["WordPress", "WooCommerce", "PHP"],
     url: "https://theminimall.lk/",
     domain: "theminimall.lk",
     category: "Live Client Work",
-    accent: "#8A5CF6",
+    image: {
+      src: "/projects/web-post-2.jpg",
+      alt: "The MiniMall e-commerce website preview on laptop",
+      width: 819,
+      height: 1024,
+      objectPosition: "50% 76%",
+    },
+  },
+  {
+    slug: "dynamic-ace-lanka",
+    name: "Dynamic Ace Lanka",
+    year: "2025",
+    tagline: "E-commerce · wellness retail",
+    description:
+      "Customized WordPress and WooCommerce themes and plugins for a wellness retailer, implementing the product catalog, cart, checkout, and order management workflows.",
+    tags: ["WooCommerce", "PHP", "MySQL"],
+    url: "https://dynamicacelanka.com",
+    domain: "dynamicacelanka.com",
+    category: "Live Client Work",
+    image: {
+      src: "/projects/web-post-5.jpg",
+      alt: "Dynamic Ace Lanka wellness e-commerce website preview on laptop",
+      width: 920,
+      height: 1024,
+      objectPosition: "50% 76%",
+    },
   },
   {
     slug: "nilaveli-islands",
     name: "Nilaveli Islands",
+    year: "2026",
     tagline: "Tourism · destination showcase",
     description:
-      "A destination site for Sri Lanka's Nilaveli coast — built to sell a place, not just a product, with rich imagery and clear booking pathways.",
-    tags: ["WordPress", "Tourism", "SEO", "UI/UX"],
-    url: "https://nilaveliislands.com/",
+      "Destination guides, responsive accommodation pages, and visitor inquiry forms built with WordPress and SEO best practices.",
+    tags: ["WordPress", "SEO"],
+    url: "https://nilaveliislands.com",
     domain: "nilaveliislands.com",
     category: "Live Client Work",
-    accent: "#159895",
-  },
-  {
-    slug: "mrn-travels",
-    name: "MRN Travels",
-    tagline: "Travel · tour operator site",
-    description:
-      "A travel operator's web presence covering tour packages, vehicle hire, and itinerary inquiries, tuned for conversions from mobile visitors.",
-    tags: ["WordPress", "Travel", "Lead Forms"],
-    url: "https://themrntravels.com/",
-    domain: "themrntravels.com",
-    category: "Live Client Work",
-    accent: "#E08E45",
+    image: {
+      src: "/projects/web-post-6.jpg",
+      alt: "Nilaveli Islands tourism website preview on laptop",
+      width: 819,
+      height: 1024,
+      objectPosition: "50% 74%",
+    },
   },
 ];
 
@@ -78,87 +148,211 @@ export const buildProjects: Project[] = [
   {
     slug: "movie-explorer",
     name: "Movie Explorer",
-    tagline: "React · TMDb API",
+    year: "2025",
+    tagline: "React.js · TMDb API",
     description:
-      "A responsive movie-discovery app pulling live data from the TMDb API — infinite scroll, trending titles, filterable search, and saved favorites.",
-    tags: ["React", "Redux", "Tailwind CSS", "Node.js", "Express"],
-    category: "Personal Project",
-    accent: "#2E86AB",
-  },
-  {
-    slug: "ecommerce-platform",
-    name: "E-commerce Platform",
-    tagline: "Angular · MongoDB",
-    description:
-      "A full-stack storefront with real-time inventory and order tracking, a secure REST API, and a CI/CD pipeline for zero-downtime deploys.",
-    tags: ["Angular", "Node.js", "Express", "MongoDB"],
-    category: "Personal Project",
-    accent: "#DD2476",
+      "Movie and TV discovery app integrating the TMDb API with advanced search and infinite scrolling, plus REST endpoints for user authentication and saved favorites.",
+    tags: [
+      "React.js",
+      "Redux",
+      "Tailwind CSS",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+    ],
+    url: "https://github.com/AhnafThowfeek/movie-app",
+    domain: "github.com/AhnafThowfeek/movie-app",
+    category: "Personal & Academic",
+    placeholderKind: "movie",
   },
   {
     slug: "eventpro",
     name: "EventPro",
+    year: "2024",
     tagline: "PHP · Event Management",
     description:
-      "An event-management system covering planning, registration, and booking, with a responsive UI that cut bounce rate by 25%.",
+      "An event management system built for registration, bookings, and participant tracking.",
     tags: ["HTML", "CSS", "JavaScript", "PHP", "MySQL"],
-    category: "Personal Project",
-    accent: "#7C4DFF",
+    url: "https://github.com/AhnafThowfeek/event-manage",
+    domain: "github.com/AhnafThowfeek/event-manage",
+    category: "Personal & Academic",
+    placeholderKind: "event",
   },
   {
     slug: "employee-management",
-    name: "Employee Details Management",
+    name: "Employee Details Management System",
+    year: "2024",
     tagline: "Java · MySQL",
     description:
-      "A centralized HR system automating data entry and access control, cutting data-retrieval time by 40% through query optimization.",
+      "A desktop application with role-based access, centralized employee records, and reporting.",
     tags: ["Java", "MySQL", "RBAC"],
-    category: "Personal Project",
-    accent: "#0E9594",
+    url: "https://github.com/AhnafThowfeek",
+    domain: "github.com/AhnafThowfeek",
+    category: "Personal & Academic",
+    placeholderKind: "employee",
   },
 ];
 
-export const skills = {
+export const automationProjects: AutomationProject[] = [
+  {
+    slug: "ai-lead-capture",
+    name: "AI Lead Capture & Auto-Response System",
+    year: "2026",
+    status: "In progress",
+    tagline: "n8n · Lead qualification workflow",
+    problem:
+      "Capturing, filtering, qualifying, and replying to incoming enquiries while alerting staff to high-priority leads without manual triage.",
+    workflow: [
+      "A Next.js enquiry form with server-side validation and a honeypot spam trap is designed to send submissions into n8n via a secured webhook.",
+      "The planned Gemini API step summarizes enquiries, classifies intent, scores leads (hot, warm, or cold), filters spam, and falls back safely for malformed AI responses.",
+      "Intended outputs log leads to Google Sheets with duplicate detection, send personalized Gmail confirmations, and trigger Telegram alerts for hot leads and workflow failures.",
+    ],
+    tools: [
+      "Next.js",
+      "n8n",
+      "Gemini API",
+      "Google Sheets",
+      "Gmail",
+      "Telegram Bot API",
+      "Vercel",
+    ],
+    note: "Originally prototyped during an n8n free trial (now ended). Currently being rebuilt locally — not yet finished.",
+    flowSteps: ["Form", "Webhook", "Gemini AI", "Sheets", "Gmail / TG"],
+  },
+  {
+    slug: "clinic-ai-assistant",
+    name: "Clinic AI Assistant – Lanka Clinic",
+    year: "2026",
+    status: "In progress",
+    tagline: "n8n · Telegram AI agent",
+    problem:
+      "Helping patients find doctors by specialty, check availability, and manage appointments using natural language instead of manual scheduling.",
+    workflow: [
+      "A Telegram AI agent design accepts natural-language patient requests with conversation memory for multi-turn context.",
+      "Planned Gemini API tool calls connect to Google Calendar and Google Sheets to look up doctors, check availability, and book, view, or cancel appointments.",
+      "Intended follow-ups include next-day appointment reminders and staff alerts for requests that require human assistance.",
+    ],
+    tools: [
+      "n8n",
+      "Gemini API",
+      "Telegram Bot API",
+      "Google Calendar",
+      "Google Sheets",
+    ],
+    note: "Originally prototyped during an n8n free trial (now ended). Currently being rebuilt locally — not yet finished.",
+    flowSteps: ["Telegram", "AI Agent", "Calendar", "Sheets", "Alerts"],
+  },
+];
+
+export const skills: Record<string, string[]> = {
+  "AI & Automation": [
+    "n8n workflow automation",
+    "AI agents",
+    "tool calling",
+    "conversation memory",
+    "prompt engineering",
+    "OpenAI API",
+    "Claude API",
+    "Gemini API",
+    "webhooks",
+    "Telegram Bot API",
+    "Google Calendar",
+    "Google Sheets",
+  ],
+  Frontend: [
+    "React.js",
+    "Next.js",
+    "TypeScript",
+    "JavaScript",
+    "HTML5",
+    "CSS3",
+    "Tailwind CSS",
+    "Bootstrap",
+    "Angular",
+    "Redux",
+  ],
+  "Backend & Databases": [
+    "Node.js",
+    "Express.js",
+    "PHP",
+    "RESTful APIs",
+    "Authentication",
+    "MySQL",
+    "MongoDB",
+    "SQL",
+  ],
+  "CMS & E-Commerce": ["WordPress", "WooCommerce", "SEO"],
+  "Developer Tools": [
+    "Git",
+    "GitHub",
+    "Vercel",
+    "Hostinger",
+    "Postman",
+    "Figma",
+    "VS Code",
+    "Canva",
+  ],
+  Practices: [
+    "Agile development",
+    "MVC architecture",
+    "OOP",
+    "Responsive web design",
+  ],
   Languages: ["Python", "JavaScript", "TypeScript", "Java", "C", "C++"],
-  "Frameworks & Libraries": ["React", "Next.js", "Node.js", "Express.js", "Bootstrap"],
-  "Web & Data": ["HTML", "CSS", "Tailwind CSS", "REST APIs", "WordPress"],
-  Databases: ["MySQL", "MongoDB", "SQL"],
-  "AI Tools": ["Claude", "ChatGPT", "GitHub Copilot", "DeepSeek", "Cursor", "OpenClaw"],
-  Tools: ["Git", "GitHub", "Figma", "Canva"],
+  "AI Tools": [
+    "Claude",
+    "ChatGPT",
+    "GitHub Copilot",
+    "DeepSeek",
+    "Cursor",
+    "OpenClaw",
+    "Antigravity",
+  ],
 };
 
 export const experience = [
   {
-    role: "Full Stack Developer",
+    role: "Full-Stack Developer",
     org: "Innenta Solutions",
     location: "Colombo, Sri Lanka",
-    period: "Mar 2024 – Sep 2024",
+    period: "March 2024 – Present",
     points: [
-      "Led development of software solutions for SME clients, taking projects from initial requirements through to launch and handover.",
-      "Supervised a small team of developers using Agile methodologies — running sprint planning, code reviews, and client check-ins to keep delivery on track.",
-      "Built and maintained WordPress and custom-coded websites for e-commerce, tourism, and travel clients, handling everything from bug fixes to ongoing content and performance updates.",
-      "Designed and implemented UI/UX for public-facing websites and internal applications, turning client feedback into practical interface improvements.",
-      "Delivered scalable, reliable software across multiple concurrent client projects while keeping each one on schedule.",
+      "Work directly with clients to define requirements and deliver SaaS applications, online stores, and travel websites in Agile development cycles.",
+      "Build reusable React.js and Next.js components with Tailwind CSS and test responsive layouts across browsers and devices.",
+      "Develop RESTful APIs and authentication with Node.js and Express.js. Design MySQL and MongoDB data models and optimize queries.",
+      "Integrate payment gateways and email services, automate booking reminders with n8n, and manage releases using GitHub and Vercel.",
     ],
   },
 ];
 
 export const education = [
   {
-    school: "Cardiff Metropolitan University",
-    credential: "B.Sc. in Computer Software Engineering (Reading for)",
-    period: "May 2025 – Present",
-    location: "Colombo, Sri Lanka",
+    school: "ICBT Campus, Colombo",
+    credential: "B.Sc. in Computer Software Engineering (In Progress)",
+    period: "May 2026 – Present",
   },
   {
-    school: "ICBT Campus",
+    school: "ICBT Campus, Colombo",
     credential: "Higher Diploma in Computing and Software Engineering",
     period: "May 2023 – Dec 2024",
-    location: "Colombo, Sri Lanka",
+  },
+  {
+    school: "T/Kin/Kinniya Central College, Trincomalee",
+    credential: "G.C.E. Advanced Level",
+    period: "Jul 2016 – Dec 2018",
   },
 ];
 
 export const certifications = [
-  { name: "Front-End for Beginners", issuer: "Sololearn", date: "Mar 2025" },
-  { name: "Web Development", issuer: "Sololearn", date: "Feb 2025" },
-  { name: "Web Design", issuer: "Binzton College", date: "May 2023" },
+  {
+    name: "Certificate in Front-End for Beginners",
+    issuer: "Sololearn",
+    date: "Mar 2025",
+  },
+  {
+    name: "Certificate in Web Development",
+    issuer: "Sololearn",
+    date: "Feb 2025",
+  },
+  { name: "Certificate in Web Design", issuer: "Binzton College", date: "May 2023" },
 ];

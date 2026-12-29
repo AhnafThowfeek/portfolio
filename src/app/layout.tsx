@@ -1,11 +1,26 @@
 import type { Metadata } from "next";
+import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "Ahnaf Thowfeek — Full Stack Developer",
+  title: "Ahnaf Thowfeek — Full-Stack & AI Automation Developer",
   description:
-    "Portfolio of Ahnaf Thowfeek, a full-stack developer building e-commerce, booking, and tourism platforms with React, Node.js, and modern web tech.",
+    "Portfolio of Ahnaf Thowfeek, a Full-Stack & AI Automation Developer building web applications, e-commerce and travel platforms, and n8n AI workflows.",
 };
 
 export default function RootLayout({
@@ -14,7 +29,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
+      suppressHydrationWarning
+    >
       <body className="antialiased">
         <ThemeProvider
           attribute="class"

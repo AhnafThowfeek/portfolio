@@ -3,55 +3,57 @@
 import { motion } from "framer-motion";
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 20 },
+  hidden: { opacity: 0, y: 18 },
   show: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] as const },
+    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] as const },
   },
 };
 
 const stats = [
-  { value: "5+", label: "client & personal projects shipped" },
-  { value: "50%", label: "avg. UX improvement across builds" },
-  { value: "2", label: "roles: developer & project lead" },
+  { value: "2+", label: "Years experience" },
+  { value: "5", label: "Live client sites" },
+  { value: "2", label: "n8n workflows in progress" },
 ];
 
 export function About() {
   return (
     <section
       id="about"
-      className="border-b border-border bg-surface px-6 py-24 sm:px-10"
+      className="border-b border-border bg-surface px-5 py-20 sm:px-8 sm:py-24 lg:px-10"
     >
-      <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[0.9fr_1.1fr]">
+      <div className="mx-auto grid max-w-6xl items-start gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
         <motion.div
           initial="hidden"
           whileInView="show"
-          viewport={{ once: true, margin: "-80px" }}
+          viewport={{ once: true, margin: "-60px" }}
           variants={fadeUp}
         >
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">
-            01 / About
+          <p className="font-mono text-xs font-medium uppercase tracking-[0.18em] text-accent">
+            About
           </p>
-          <h2 className="mt-4 font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight sm:text-4xl">
-            From coursework to production
+          <h2 className="mt-3 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+            From requirements to deployment
           </h2>
-          <p className="mt-5 max-w-md leading-relaxed text-muted">
-            I&rsquo;m an IT undergraduate in Computing and Software Engineering,
-            currently reading for a B.Sc. at Cardiff Metropolitan University.
-            Alongside my studies I&rsquo;ve worked as a full-stack developer,
-            leading a small team through Agile sprints to deliver live client
-            websites, and I build personal projects exploring SaaS products and
-            AI-powered tooling in my own time.
+          <p className="mt-5 text-base leading-relaxed text-muted">
+            Full-stack developer with 2+ years of experience building web
+            applications for travel, e-commerce, and service businesses. I work
+            directly with clients from requirements gathering through testing
+            and deployment, build responsive interfaces with React.js and
+            Next.js, and develop RESTful APIs with Node.js and Express.js. I
+            also use n8n and the Gemini API to design AI agents and workflows
+            for lead qualification, personalized replies, and appointment
+            bookings.
           </p>
 
-          <div className="mt-9 grid grid-cols-3 gap-6 border-t border-border pt-8">
+          <div className="mt-9 grid grid-cols-3 gap-4 border-t border-border pt-8 sm:gap-6">
             {stats.map((s) => (
               <div key={s.label}>
-                <p className="font-[family-name:var(--font-display)] text-2xl font-semibold text-accent sm:text-3xl">
+                <p className="text-2xl font-bold tracking-tight text-accent sm:text-3xl">
                   {s.value}
                 </p>
-                <p className="mt-1 text-xs leading-snug text-muted">
+                <p className="mt-1 text-xs leading-snug text-muted sm:text-sm">
                   {s.label}
                 </p>
               </div>
@@ -62,29 +64,26 @@ export function About() {
         <motion.div
           initial="hidden"
           whileInView="show"
-          viewport={{ once: true, margin: "-80px" }}
+          viewport={{ once: true, margin: "-60px" }}
           variants={fadeUp}
-          className="overflow-hidden rounded-xl border border-border bg-background shadow-sm"
+          className="overflow-hidden rounded-2xl border border-border bg-background shadow-sm"
         >
-          <div className="flex items-center gap-1.5 border-b border-border bg-tab-bar px-4 py-2.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#EE6A5F]" />
-            <span className="h-2.5 w-2.5 rounded-full bg-[#F5BD4F]" />
-            <span className="h-2.5 w-2.5 rounded-full bg-[#61C454]" />
-            <span className="ml-3 font-mono text-[11px] text-muted">
-              about.ts
+          <div className="flex items-center justify-between border-b border-border bg-surface-2 px-4 py-3">
+            <span className="font-mono text-xs font-medium text-muted">
+              profile.ts
             </span>
+            <span className="h-2 w-2 rounded-full bg-accent" aria-hidden />
           </div>
-          <pre className="whitespace-pre-wrap break-words p-5 font-mono text-[12.5px] leading-relaxed sm:p-6 sm:text-[13px]">
+          <pre className="whitespace-pre-wrap break-words p-5 font-mono text-[12.5px] leading-relaxed text-foreground sm:p-6 sm:text-[13px]">
             <code>
-              <span className="text-[color:var(--accent-2)]">const</span>{" "}
-              <span className="text-foreground">developer</span> = {"{"}
+              <span className="text-muted">const</span> developer = {"{"}
               {"\n"}
               {"  "}name:{" "}
               <span className="text-accent">&quot;Ahnaf Thowfeek&quot;</span>,
               {"\n"}
               {"  "}role:{" "}
               <span className="text-accent">
-                &quot;Full Stack Developer&quot;
+                &quot;Full-Stack &amp; AI Automation&quot;
               </span>
               ,{"\n"}
               {"  "}location:{" "}
@@ -92,30 +91,23 @@ export function About() {
                 &quot;Colombo, Sri Lanka&quot;
               </span>
               ,{"\n"}
-              {"  "}languages: [
-              <span className="text-accent">&quot;English&quot;</span>,{" "}
-              <span className="text-accent">&quot;Tamil&quot;</span>,{" "}
-              <span className="text-accent">&quot;Sinhala&quot;</span>],{"\n"}
-              {"  "}stack: [
-              <span className="text-accent">&quot;JavaScript&quot;</span>,{" "}
-              <span className="text-accent">&quot;TypeScript&quot;</span>,{" "}
-              <span className="text-accent">&quot;React&quot;</span>,{" "}
+              {"  "}experience:{" "}
+              <span className="text-accent">&quot;2+ years&quot;</span>,{"\n"}
+              {"  "}web: [
               <span className="text-accent">&quot;Next.js&quot;</span>,{" "}
-              <span className="text-accent">&quot;Node.js&quot;</span>,{" "}
-              <span className="text-accent">&quot;Express&quot;</span>,{" "}
-              <span className="text-accent">&quot;Python&quot;</span>],{"\n"}
-              {"  "}focus: [
-              <span className="text-accent">&quot;SaaS products&quot;</span>,{" "}
-              <span className="text-accent">&quot;AI-powered apps&quot;</span>,{" "}
-              <span className="text-accent">&quot;e-commerce&quot;</span>,{" "}
-              <span className="text-accent">&quot;booking systems&quot;</span>,{" "}
-              <span className="text-accent">
-                &quot;travel &amp; tourism&quot;
-              </span>
+              <span className="text-accent">&quot;React.js&quot;</span>,{" "}
+              <span className="text-accent">&quot;TypeScript&quot;</span>,{" "}
+              <span className="text-accent">&quot;Node.js&quot;</span>],{"\n"}
+              {"  "}data: [
+              <span className="text-accent">&quot;MySQL&quot;</span>,{" "}
+              <span className="text-accent">&quot;MongoDB&quot;</span>,{" "}
+              <span className="text-accent">&quot;Drizzle ORM&quot;</span>],{"\n"}
+              {"  "}automation: [
+              <span className="text-accent">&quot;n8n&quot;</span>,{" "}
+              <span className="text-accent">&quot;Gemini API&quot;</span>,{" "}
+              <span className="text-accent">&quot;Telegram Bot API&quot;</span>
               ],{"\n"}
-              {"  "}currentlyLearning: <span className="text-accent">true</span>
-              ,{"\n"}
-              {"}"};
+              {"};"}
             </code>
           </pre>
         </motion.div>

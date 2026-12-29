@@ -1,35 +1,29 @@
 @import "tailwindcss";
 
 :root {
-  --font-display: "Century Gothic", "Segoe UI Semibold", "Poppins", ui-sans-serif,
-    system-ui, -apple-system, sans-serif;
-  --font-body: "Segoe UI", ui-sans-serif, system-ui, -apple-system, Roboto,
-    "Helvetica Neue", sans-serif;
-  --font-mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas,
-    "Liberation Mono", monospace;
-  --background: #F7F6F1;
+  --background: #FAFAF9;
   --surface: #FFFFFF;
-  --surface-2: #EFEDE4;
-  --foreground: #14171C;
-  --muted: #5C6270;
-  --border: #DEDACD;
-  --accent: #0E7C74;      /* teal — dev/terminal accent */
-  --accent-2: #C4661F;    /* warm amber-clay — secondary accent */
-  --accent-soft: #0E7C7414;
-  --tab-bar: #ECE9DD;
+  --surface-2: #F1F5F4;
+  --foreground: #0F172A;
+  --muted: #475569;
+  --border: #E2E8F0;
+  --accent: #0F766E;
+  --accent-hover: #0D9488;
+  --accent-soft: rgba(15, 118, 110, 0.08);
+  --accent-foreground: #FFFFFF;
 }
 
 .dark {
-  --background: #0B0F14;
-  --surface: #121821;
-  --surface-2: #171F2A;
-  --foreground: #E9EDF2;
-  --muted: #8C97A6;
-  --border: #232C39;
-  --accent: #4FD9CB;
-  --accent-2: #F0A860;
-  --accent-soft: #4FD9CB1A;
-  --tab-bar: #0E1319;
+  --background: #090D12;
+  --surface: #10161F;
+  --surface-2: #17202C;
+  --foreground: #F1F5F9;
+  --muted: #94A3B8;
+  --border: #1E293B;
+  --accent: #2DD4BF;
+  --accent-hover: #5EEAD4;
+  --accent-soft: rgba(45, 212, 191, 0.1);
+  --accent-foreground: #042F2E;
 }
 
 @theme inline {
@@ -40,11 +34,11 @@
   --color-muted: var(--muted);
   --color-border: var(--border);
   --color-accent: var(--accent);
-  --color-accent-2: var(--accent-2);
-  --color-tab-bar: var(--tab-bar);
-  --font-display: var(--font-display);
-  --font-body: var(--font-body);
-  --font-mono: var(--font-mono);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-foreground: var(--accent-foreground);
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 * {
@@ -58,17 +52,16 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-body), sans-serif;
-  transition: background-color 0.35s ease, color 0.35s ease;
+  font-family: var(--font-sans);
+  transition: background-color 0.25s ease, color 0.25s ease;
   overflow-x: hidden;
 }
 
 ::selection {
   background: var(--accent);
-  color: var(--background);
+  color: var(--accent-foreground);
 }
 
-/* Custom scrollbar to match the IDE feel */
 ::-webkit-scrollbar {
   width: 10px;
 }
@@ -77,7 +70,7 @@ body {
 }
 ::-webkit-scrollbar-thumb {
   background: var(--border);
-  border-radius: 8px;
+  border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--muted);

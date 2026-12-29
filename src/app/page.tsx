@@ -1,8 +1,9 @@
 import { NavTabs } from "@/components/nav-tabs";
 import { Hero } from "@/components/hero";
 import { About } from "@/components/about";
-import { Skills } from "@/components/skills";
 import { Projects } from "@/components/projects";
+import { Automation } from "@/components/automation";
+import { Skills } from "@/components/skills";
 import { Experience } from "@/components/experience";
 import { Contact } from "@/components/contact";
 import { Footer } from "@/components/footer";
@@ -14,8 +15,9 @@ export default function Home() {
       <main>
         <Hero />
         <About />
-        <Skills />
         <Projects />
+        <Automation />
+        <Skills />
         <Experience />
         <Contact />
       </main>
