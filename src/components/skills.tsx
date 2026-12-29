@@ -35,7 +35,7 @@ export function Skills() {
           variants={container}
           initial="hidden"
           whileInView="show"
-          viewport={{ once: true, margin: "-60px" }}
+          viewport={{ once: true, amount: "some" }}
           className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
         >
           {Object.entries(skills).map(([category, list]) => (

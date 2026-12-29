@@ -60,7 +60,7 @@ export function Contact() {
       <motion.div
         initial="hidden"
         whileInView="show"
-        viewport={{ once: true, margin: "-60px" }}
+        viewport={{ once: true, amount: "some" }}
         variants={fadeUp}
         className="mx-auto max-w-3xl text-center"
       >

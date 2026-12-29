@@ -27,7 +27,7 @@ export function About() {
         <motion.div
           initial="hidden"
           whileInView="show"
-          viewport={{ once: true, margin: "-60px" }}
+          viewport={{ once: true, amount: "some" }}
           variants={fadeUp}
         >
           <p className="font-mono text-xs font-medium uppercase tracking-[0.18em] text-accent">
@@ -64,7 +64,7 @@ export function About() {
         <motion.div
           initial="hidden"
           whileInView="show"
-          viewport={{ once: true, margin: "-60px" }}
+          viewport={{ once: true, amount: "some" }}
           variants={fadeUp}
           className="overflow-hidden rounded-2xl border border-border bg-background shadow-sm"
         >

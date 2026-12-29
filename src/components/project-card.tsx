@@ -7,16 +7,17 @@ import {
   ArrowUpRight,
   CalendarDays,
   Film,
+  Globe,
   Users,
 } from "lucide-react";
 import type { Project } from "@/lib/data";
 
 const cardVariant = {
-  hidden: { opacity: 0, y: 20 },
+  hidden: { opacity: 0, y: 18 },
   show: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] as const },
+    transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] as const },
   },
 };
 
@@ -41,22 +42,17 @@ function ProjectPlaceholder({
       role="img"
       aria-label={`${name} project placeholder illustration`}
     >
-      {/* Subtle blueprint grid */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 opacity-40"
         style={{
           backgroundImage:
             "linear-gradient(to right, var(--border) 1px, transparent 1px), linear-gradient(to bottom, var(--border) 1px, transparent 1px)",
-          backgroundSize: "28px 28px",
+          backgroundSize: "26px 26px",
         }}
       />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-surface-2/90"
-      />
       <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl border border-accent/25 bg-accent-soft text-accent shadow-sm transition-transform duration-300 group-hover:scale-105">
-        <Icon size={26} strokeWidth={1.75} />
+        <Icon size={25} strokeWidth={1.75} />
       </div>
       <p className="relative mt-4 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-muted">
         {label}
@@ -68,68 +64,74 @@ function ProjectPlaceholder({
   );
 }
 
-export function FeaturedProjectCard({ project }: { project: Project }) {
-  const [view, setView] = useState<"primary" | "secondary">("primary");
+function FramedShowcase({
+  project,
+  view,
+  onViewChange,
+}: {
+  project: Project;
+  view: "primary" | "secondary";
+  onViewChange: (next: "primary" | "secondary") => void;
+}) {
   const activeImage =
     view === "secondary" && project.secondaryImage
       ? project.secondaryImage
       : project.image;
 
-  return (
-    <motion.article
-      variants={cardVariant}
-      className="group overflow-hidden rounded-2xl border border-border bg-surface shadow-sm transition-all duration-300 hover:border-accent/40 hover:shadow-lg hover:shadow-black/5 dark:hover:shadow-black/30 lg:grid lg:grid-cols-[1.25fr_0.75fr]"
-    >
-      {/* Large image area */}
-      <div className="relative bg-surface-2">
-        {activeImage && (
-          <div className="relative aspect-[16/10] w-full overflow-hidden lg:h-full lg:min-h-[360px]">
-            <Image
-              key={activeImage.src}
-              src={activeImage.src}
-              alt={activeImage.alt}
-              fill
-              sizes="(max-width: 1024px) 100vw, 720px"
-              className={`transition-transform duration-500 group-hover:scale-[1.02] ${
-                view === "secondary" ? "object-contain bg-surface p-2" : "object-cover"
-              }`}
-              style={{
-                objectPosition:
-                  view === "secondary"
-                    ? "50% 50%"
-                    : activeImage.objectPosition ?? "50% 0%",
-              }}
-              priority={false}
-            />
-          </div>
-        )}
+  if (!activeImage) return null;
 
+  return (
+    <div className="relative flex aspect-[4/5] w-full flex-col justify-between overflow-hidden bg-gradient-to-br from-[#0B1618] via-[#0E2424] to-[#0A302E] p-4 sm:p-5">
+      {/* Subtle radial accent glow */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-accent/20 blur-2xl"
+      />
+
+      {/* Top label & toggle */}
+      <div className="relative flex items-start justify-between gap-2">
+        <div>
+          <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-accent">
+            E-Commerce
+          </p>
+          <p className="mt-1 text-sm font-semibold leading-snug text-white">
+            Storefront &amp; Admin System
+          </p>
+        </div>
         {project.secondaryImage && (
           <div
             role="group"
             aria-label="Preview view"
-            className="absolute bottom-3 left-3 inline-flex rounded-full border border-border bg-background/90 p-1 shadow-sm backdrop-blur-md"
+            className="inline-flex shrink-0 rounded-full border border-white/15 bg-black/35 p-0.5 backdrop-blur-md"
           >
             <button
               type="button"
-              onClick={() => setView("primary")}
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                onViewChange("primary");
+              }}
               aria-pressed={view === "primary"}
-              className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
+              className={`rounded-full px-2.5 py-1 text-[10px] font-semibold transition-colors ${
                 view === "primary"
                   ? "bg-accent text-accent-foreground"
-                  : "text-muted hover:text-foreground"
+                  : "text-white/75 hover:text-white"
               }`}
             >
               {project.primaryImageLabel ?? "Preview"}
             </button>
             <button
               type="button"
-              onClick={() => setView("secondary")}
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                onViewChange("secondary");
+              }}
               aria-pressed={view === "secondary"}
-              className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
+              className={`rounded-full px-2.5 py-1 text-[10px] font-semibold transition-colors ${
                 view === "secondary"
                   ? "bg-accent text-accent-foreground"
-                  : "text-muted hover:text-foreground"
+                  : "text-white/75 hover:text-white"
               }`}
             >
               {project.secondaryImage.label}
@@ -138,110 +140,109 @@ export function FeaturedProjectCard({ project }: { project: Project }) {
         )}
       </div>
 
-      {/* Content */}
-      <div className="flex flex-col justify-between p-6 sm:p-8">
-        <div>
-          <div className="flex items-center justify-between gap-3">
-            <span className="inline-flex items-center rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent">
-              Featured project
-            </span>
-            <span className="font-mono text-xs text-muted">{project.year}</span>
-          </div>
-
-          <h3 className="mt-4 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-            {project.name}
-          </h3>
-          <p className="mt-1 font-mono text-xs text-accent">
-            {project.tagline}
-          </p>
-          <p className="mt-4 text-sm leading-relaxed text-muted sm:text-[15px]">
-            {project.description}
-          </p>
-
-          <div className="mt-5 flex flex-wrap gap-1.5">
-            {project.tags.map((tag) => (
-              <span
-                key={tag}
-                className="rounded-md border border-border bg-surface-2 px-2.5 py-1 font-mono text-[11px] font-medium text-muted"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        <div className="mt-7 flex items-center justify-between gap-3 border-t border-border pt-5">
-          <span className="truncate font-mono text-xs text-muted">
-            {project.domain}
+      {/* Centered browser mockup framing the full screenshot without clipping */}
+      <div className="relative my-3 overflow-hidden rounded-xl border border-white/15 bg-surface shadow-2xl shadow-black/40 transition-transform duration-500 group-hover:scale-[1.02]">
+        <div className="flex items-center gap-1.5 border-b border-black/10 bg-[#151D27] px-3 py-1.5">
+          <span className="h-2 w-2 rounded-full bg-white/25" />
+          <span className="h-2 w-2 rounded-full bg-white/25" />
+          <span className="h-2 w-2 rounded-full bg-white/25" />
+          <span className="ml-2 flex min-w-0 items-center gap-1 truncate font-mono text-[10px] text-white/60">
+            <Globe size={9} className="shrink-0" />
+            <span className="truncate">{project.domain}</span>
           </span>
-          <a
-            href={project.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-xs font-semibold text-accent-foreground transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-          >
-            Visit site
-            <ArrowUpRight size={14} />
-          </a>
+        </div>
+        <div
+          className={`relative w-full bg-white ${
+            view === "secondary" ? "aspect-[16/7.5]" : "aspect-[16/10]"
+          }`}
+        >
+          <Image
+            key={activeImage.src}
+            src={activeImage.src}
+            alt={activeImage.alt}
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 380px"
+            className={
+              view === "secondary"
+                ? "object-contain object-center"
+                : "object-cover object-top"
+            }
+          />
         </div>
       </div>
-    </motion.article>
+
+      {/* Bottom domain caption */}
+      <div className="relative flex items-center justify-between text-[11px] text-white/70">
+        <span className="font-mono">{project.domain}</span>
+        <span className="rounded-full border border-white/15 bg-white/5 px-2 py-0.5 font-mono text-[10px]">
+          {view === "secondary" ? "Admin view" : "Storefront"}
+        </span>
+      </div>
+    </div>
   );
 }
 
 export function ProjectCard({ project }: { project: Project }) {
+  const [view, setView] = useState<"primary" | "secondary">("primary");
   const isGitHub = project.url.includes("github.com");
 
   return (
     <motion.article
       variants={cardVariant}
-      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-lg hover:shadow-black/5 dark:hover:shadow-black/30"
+      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-accent/45 hover:shadow-lg hover:shadow-black/5 dark:hover:shadow-black/30"
     >
-      {/* Large visual preview or clean placeholder */}
-      <a
-        href={project.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        tabIndex={-1}
-        className="relative block overflow-hidden border-b border-border bg-surface-2"
-      >
-        {project.image ? (
-          <div className="relative aspect-[16/10] w-full overflow-hidden">
-            <Image
-              src={project.image.src}
-              alt={project.image.alt}
-              fill
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 560px"
-              className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-              style={{
-                objectPosition: project.image.objectPosition ?? "50% 50%",
-              }}
-            />
-          </div>
-        ) : (
-          <ProjectPlaceholder
-            kind={project.placeholderKind ?? "movie"}
-            name={project.name}
+      {/* Visual header */}
+      {project.featured && project.image ? (
+        <div className="border-b border-border">
+          <FramedShowcase
+            project={project}
+            view={view}
+            onViewChange={setView}
           />
-        )}
-      </a>
+        </div>
+      ) : (
+        <a
+          href={project.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          tabIndex={-1}
+          className="relative block overflow-hidden border-b border-border bg-surface-2"
+        >
+          {project.image ? (
+            <div className="relative aspect-[4/5] w-full overflow-hidden bg-surface-2">
+              <Image
+                src={project.image.src}
+                alt={project.image.alt}
+                fill
+                sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 380px"
+                className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+              />
+            </div>
+          ) : (
+            <ProjectPlaceholder
+              kind={project.placeholderKind ?? "movie"}
+              name={project.name}
+            />
+          )}
+        </a>
+      )}
 
-      {/* Content */}
-      <div className="flex flex-1 flex-col p-6">
-        <div className="flex items-baseline justify-between gap-3">
-          <p className="font-mono text-[11px] font-medium uppercase tracking-wide text-accent">
+      {/* Details */}
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
+        <div className="flex items-baseline justify-between gap-2">
+          <p className="truncate font-mono text-[11px] font-medium uppercase tracking-wide text-accent">
             {project.tagline}
           </p>
-          <span className="shrink-0 font-mono text-xs text-muted">
+          <span className="shrink-0 font-mono text-[11px] text-muted">
             {project.year}
           </span>
         </div>
 
-        <h3 className="mt-2 text-xl font-bold tracking-tight text-foreground">
+        <h3 className="mt-2 text-lg font-bold tracking-tight text-foreground sm:text-xl">
           {project.name}
         </h3>
 
-        <p className="mt-2.5 flex-1 text-sm leading-relaxed text-muted">
+        <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">
           {project.description}
         </p>
 
@@ -257,7 +258,7 @@ export function ProjectCard({ project }: { project: Project }) {
         </div>
 
         <div className="mt-5 flex items-center justify-between gap-3 border-t border-border pt-4">
-          <span className="truncate font-mono text-xs text-muted">
+          <span className="truncate font-mono text-[11px] text-muted">
             {project.domain}
           </span>
           <a
@@ -265,7 +266,7 @@ export function ProjectCard({ project }: { project: Project }) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`${isGitHub ? "View source on GitHub" : "Visit live site"} for ${project.name}`}
-            className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-accent transition-colors hover:text-accent-hover"
+            className="inline-flex shrink-0 items-center gap-1 rounded-lg px-2 py-1 text-xs font-semibold text-accent transition-colors hover:bg-accent-soft hover:text-accent-hover"
           >
             {isGitHub ? "GitHub" : "Visit site"}
             <ArrowUpRight size={14} />

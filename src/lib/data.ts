@@ -43,7 +43,7 @@ export const liveProjects: Project[] = [
     year: "2026",
     tagline: "E-commerce · multilingual storefront & admin",
     description:
-      "A storefront in English, Sinhala, and Tamil with typo-tolerant search, product variants, real-time stock checks, and automatic checkout discounts. Includes Google and Facebook OAuth, private bank-transfer receipt uploads, WhatsApp order confirmations, order tracking, a role-based admin dashboard (products, receipt verification, sales analytics, audit logs), multilingual SEO (structured data, sitemap, hreflang), and automated Hostinger deployment via GitHub.",
+      "Multilingual storefront (English, Sinhala, Tamil) with typo-tolerant search, OAuth, receipt uploads, WhatsApp confirmations, role-based admin dashboard, multilingual SEO, and Hostinger deploy.",
     tags: ["Next.js", "TypeScript", "MySQL", "Drizzle ORM", "Tailwind CSS"],
     url: "https://www.buyora.lk",
     domain: "www.buyora.lk",

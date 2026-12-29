@@ -83,7 +83,7 @@ export function Automation() {
           variants={container}
           initial="hidden"
           whileInView="show"
-          viewport={{ once: true, margin: "-60px" }}
+          viewport={{ once: true, amount: "some" }}
           className="mt-10 grid gap-6 lg:grid-cols-2"
         >
           {automationProjects.map((project) => (

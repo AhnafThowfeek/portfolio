@@ -30,7 +30,7 @@ export function Experience() {
           <motion.div
             initial="hidden"
             whileInView="show"
-            viewport={{ once: true, margin: "-60px" }}
+            viewport={{ once: true, amount: "some" }}
             variants={fadeUp}
           >
             <h3 className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-muted">
@@ -69,7 +69,7 @@ export function Experience() {
           <motion.div
             initial="hidden"
             whileInView="show"
-            viewport={{ once: true, margin: "-60px" }}
+            viewport={{ once: true, amount: "some" }}
             variants={fadeUp}
           >
             <h3 className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-muted">
